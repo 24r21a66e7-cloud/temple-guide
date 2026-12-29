@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temples | Darshan Guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html">Darshan Guide</a><nav><a href="index.html" aria-current="page">Temples</a><a href="namalu.html">Govinda Namalu</a><a href="pradakshina.html">108 Pradakshinas</a><a href="about.html">Temple visit tips</a></nav></header>
+<main><h1>Which temple are you visiting?</h1>
+<p>Choose a temple to read about the deity, the mantra and the significance.</p><div id="temples" class="temples"></div>
+<script src="data.js"></script><script>
+temples.innerHTML = TEMPLES.map(t => `<a class="card" href="temple.html?id=${t.id}"><h2>${t.god}</h2><p>${t.place}</p></a>`).join("");
+</script></main></body></html>

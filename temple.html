@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temple | Darshan Guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html">Darshan Guide</a><nav><a href="index.html">Temples</a><a href="namalu.html">Govinda Namalu</a><a href="pradakshina.html">108 Pradakshinas</a><a href="about.html">Temple visit tips</a></nav></header>
+<main><article id="info"></article>
+<script src="data.js"></script><script>
+const id = new URLSearchParams(location.search).get("id");
+const t = TEMPLES.find(x => x.id === id) || TEMPLES[0];
+document.title = t.god + " | Darshan Guide";
+info.innerHTML = `<h1>${t.god}</h1><p>${t.place}</p><p class="mantra" lang="sa">${t.mantra}</p>
+<h2>About the deity</h2><p>${t.about}</p><h2>About the temple</h2><p>${t.temple}</p>
+<h2>Special days</h2><p>${t.days}</p>
+<p><a class="btn" href="pradakshina.html?id=${t.id}">Start pradakshinas</a>
+${t.id === "venkateswara" ? '<a class="btn" href="namalu.html">Read Govinda Namalu</a>' : ""}</p>`;
+</script></main></body></html>
